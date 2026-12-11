@@ -37,16 +37,16 @@ p{margin:0}
 .band{padding:clamp(40px,6vw,88px) max(5vw,16px)}
 .muted{color:var(--mute)}
 .sample{font-size:13px;color:var(--mute);margin-top:14px}
-.btn{display:inline-flex;align-items:center;min-height:44px;padding:0 20px;border-radius:999px;font:500 16px Inter,sans-serif;text-decoration:none;border:1px solid var(--rose);cursor:pointer}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 16px;border-radius:10px;font:500 15px Inter,sans-serif;text-decoration:none;border:1px solid var(--rose);cursor:pointer;white-space:nowrap}
+.btn svg,.card .btn svg{width:18px;height:18px;flex:none;margin:0;transform:none}
 .btn.fill{background:var(--rose);color:#061019}
-.btn.ghost{background:none;color:var(--ink);border-color:var(--line)}
+.btn.ghost{background:none;color:var(--ink);border-color:#34506f}
 .btn:focus-visible,a:focus-visible,summary:focus-visible{outline:2px solid var(--rose);outline-offset:3px}
 #bg3d{position:fixed;inset:0;width:100%;height:100%;z-index:-1;display:block;pointer-events:none}
-.btn{transition:transform .12s,box-shadow .12s}
-.btn.fill{box-shadow:0 4px 0 #1f64b8,0 12px 24px -8px rgba(77,163,255,.55)}
-.btn.ghost{box-shadow:0 4px 0 #0a1118;background:#121b26}
-.btn:hover{transform:translateY(-2px)}
-.btn:active{transform:translateY(3px);box-shadow:0 1px 0 #1f64b8}
+.btn{transition:background-color .15s,border-color .15s,transform .15s}
+.btn.fill:hover{background:#6db4ff}
+.btn.ghost:hover{border-color:var(--rose);background:rgba(77,163,255,.08)}
+.btn:active{transform:translateY(1px)}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
 </style>
 </head>
@@ -90,7 +90,7 @@ p{margin:0}
 <h1>Mohammed Nasal NP</h1>
 <p class="title">Cloud and Infrastructure Engineer · System Administrator</p>
 <p class="lede">2 years delivering multi-site IT, network, cloud and security projects across the UAE, with zero data loss and zero downtime. Currently System Administrator at Bari Gold, Dubai.</p>
-<div class="acts"><a class="btn fill" href="#contact">Get in touch</a><a class="btn ghost" href="Mohammed-Nasal-NP-CV.pdf" target="_blank" rel="noopener">Download CV</a><a class="btn ghost" href="#projects">View projects</a><a class="btn ghost" href="https://www.linkedin.com/in/nasal-np">LinkedIn</a></div>
+<div class="acts"><a class="btn fill" href="#contact"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>Get in touch</a><a class="btn ghost" href="Mohammed-Nasal-NP-CV.pdf" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/><path d="m7 11 5 5 5-5"/><path d="M12 4v12"/></svg>Download CV</a><a class="btn ghost" href="#projects"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h4l3 3h7a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2"/></svg>View projects</a><a class="btn ghost" href="https://www.linkedin.com/in/nasal-np"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M8 11v5"/><path d="M8 8v.01"/><path d="M12 16v-5"/><path d="M16 16v-3a2 2 0 0 0-4 0"/></svg>LinkedIn</a></div>
 <div class="tech"><span>AWS</span><span>Windows Server</span><span>Linux</span><span>Terraform</span><span>Docker</span><span>Kubernetes</span><span>Networking</span><span>CCTV and access control</span></div>
 </div>
 <div class="globe" id="globe" aria-hidden="true"><canvas id="cvg"></canvas></div>
@@ -236,14 +236,14 @@ p{margin:0}
 <label for="cf-email">Your email<input id="cf-email" name="email" type="email" autocomplete="email" required></label></div>
 <label for="cf-msg">Message<textarea id="cf-msg" name="message" required></textarea></label>
 <input class="hp" type="text" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true">
-<div class="send"><button class="btn fill" type="submit" id="cf-btn">Send message</button><span class="msg" id="cf-out" aria-live="polite"></span></div>
+<div class="send"><button class="btn fill" type="submit" id="cf-btn"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 14 21 3"/><path d="m21 3-6.5 18a.55.55 0 0 1-1 0L10 14l-7-3.5a.55.55 0 0 1 0-1z"/></svg>Send message</button><span class="msg" id="cf-out" aria-live="polite"></span></div>
 </form>
 </div>
 <div class="ways">
-<div class="card way"><div><b>CV</b><span>One-page PDF</span></div><a class="btn ghost" href="Mohammed-Nasal-NP-CV.pdf" target="_blank" rel="noopener">Download</a></div>
-<div class="card way"><div><b>Phone / WhatsApp</b><span style="white-space:nowrap">+971 54 509 3733</span></div><div style="display:flex;gap:8px;flex-wrap:wrap"><a class="btn ghost" href="tel:+971545093733">Call</a><a class="btn fill" href="https://wa.me/971545093733" target="_blank" rel="noopener">WhatsApp</a></div></div>
-<div class="card way"><div><b>Email</b><span id="mail">mohammednasal12@gmail.com</span></div><button class="btn ghost" id="copymail" type="button">Copy</button></div>
-<div class="card way"><div><b>LinkedIn</b><span>linkedin.com/in/nasal-np</span></div><a class="btn ghost" href="https://www.linkedin.com/in/nasal-np">Open</a></div>
+<div class="card way"><div><b>CV</b><span>One-page PDF</span></div><a class="btn ghost" href="Mohammed-Nasal-NP-CV.pdf" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/><path d="m7 11 5 5 5-5"/><path d="M12 4v12"/></svg>Download</a></div>
+<div class="card way"><div><b>Phone / WhatsApp</b><span style="white-space:nowrap">+971 54 509 3733</span></div><div style="display:flex;gap:8px;flex-wrap:wrap"><a class="btn ghost" href="tel:+971545093733"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg>Call</a><a class="btn fill" href="https://wa.me/971545093733" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 20l1.3-3.9A9 8 0 1 1 7.7 19L3 20"/><path d="M9 10h6M9 13h4"/></svg>WhatsApp</a></div></div>
+<div class="card way"><div><b>Email</b><span id="mail">mohammednasal12@gmail.com</span></div><button class="btn ghost" id="copymail" type="button"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg>Copy</button></div>
+<div class="card way"><div><b>LinkedIn</b><span>linkedin.com/in/nasal-np</span></div><a class="btn ghost" href="https://www.linkedin.com/in/nasal-np"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 6H6a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6"/><path d="M11 13l9-9"/><path d="M15 4h5v5"/></svg>Open</a></div>
 <div class="card way"><div><b>Location</b><span>Dubai, UAE · Open to relocating to the Netherlands</span></div></div>
 <p class="copyok" id="copyok" aria-live="polite"></p>
 </div>
