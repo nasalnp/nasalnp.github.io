@@ -5,6 +5,16 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Mohammed Nasal NP</title>
 <meta name="claude:search" content="A personal website and online CV for a cloud and infrastructure engineer and system administrator, with about, work, experience, skills, projects and contact sections. It has a dark graphite and blue design with an animated isometric 3D data centre with rows of server racks, cable trays and cooling units, a 3D background of floating network equipment such as switches, servers, storage, CCTV cameras, AV screens and access points that moves as you scroll, and cards that tilt in 3D. Also known as a portfolio, résumé site or personal homepage.">
+<meta name="description" content="Mohammed Nasal NP, Cloud and Infrastructure Engineer and System Administrator in the UAE. AWS, Windows Server, Linux, networking, CCTV and access control.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Cdefs%3E%3ClinearGradient%20id%3D%22g%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%221%22%20y2%3D%221%22%3E%3Cstop%20offset%3D%220%22%20stop-color%3D%22%234da3ff%22/%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%231f5fae%22/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20rx%3D%2216%22%20fill%3D%22url%28%23g%29%22/%3E%3Ctext%20x%3D%2232%22%20y%3D%2242%22%20font-family%3D%22Arial%2CHelvetica%2Csans-serif%22%20font-size%3D%2228%22%20font-weight%3D%22700%22%20fill%3D%22%23fff%22%20text-anchor%3D%22middle%22%3ENP%3C/text%3E%3C/svg%3E">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://nasalnp.github.io/">
+<meta property="og:title" content="Mohammed Nasal NP · Cloud and Infrastructure Engineer">
+<meta property="og:description" content="System Administrator in the UAE. AWS, Windows Server, Linux, networking, CCTV and access control. Open to relocating to the Netherlands.">
+<meta property="og:image" content="https://nasalnp.github.io/og.png">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://nasalnp.github.io/og.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@300;500;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
@@ -80,7 +90,7 @@ p{margin:0}
 <h1>Mohammed Nasal NP</h1>
 <p class="title">Cloud and Infrastructure Engineer · System Administrator</p>
 <p class="lede">2 years delivering multi-site IT, network, cloud and security projects across the UAE, with zero data loss and zero downtime. Currently System Administrator at Bari Gold, Dubai.</p>
-<div class="acts"><a class="btn fill" href="#contact">Get in touch</a><a class="btn ghost" href="#projects">View projects</a><a class="btn ghost" href="https://www.linkedin.com/in/nasal-np">LinkedIn</a></div>
+<div class="acts"><a class="btn fill" href="#contact">Get in touch</a><a class="btn ghost" href="Mohammed-Nasal-NP-CV.pdf" target="_blank" rel="noopener">Download CV</a><a class="btn ghost" href="#projects">View projects</a><a class="btn ghost" href="https://www.linkedin.com/in/nasal-np">LinkedIn</a></div>
 <div class="tech"><span>AWS</span><span>Windows Server</span><span>Linux</span><span>Terraform</span><span>Docker</span><span>Kubernetes</span><span>Networking</span><span>CCTV and access control</span></div>
 </div>
 <div class="globe" id="globe" aria-hidden="true"><canvas id="cvg"></canvas></div>
@@ -192,6 +202,17 @@ p{margin:0}
 <style>
 .contact .wrap{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:32px 64px;align-items:start}
 .contact .copy{font-size:18px;color:var(--soft);margin-top:16px}
+.cform{display:grid;gap:14px;margin-top:28px;padding:24px}
+.cform .row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.cform label{display:grid;gap:6px;font-size:14px;color:var(--soft)}
+.cform input,.cform textarea{font:16px Inter,sans-serif;color:var(--ink);background:#0d1520;border:1px solid var(--line);border-radius:10px;padding:11px 13px;min-height:44px;width:100%}
+.cform textarea{min-height:130px;resize:vertical}
+.cform input:focus-visible,.cform textarea:focus-visible{outline:2px solid var(--rose);outline-offset:1px}
+.cform .hp{position:absolute;left:-9999px}
+.cform .send{display:flex;flex-wrap:wrap;align-items:center;gap:14px}
+.cform .msg{font-size:14px;color:var(--soft)}
+.cform .msg.ok{color:#5ee6a8}.cform .msg.err{color:#ff8f9c}
+@media(max-width:560px){.cform .row{grid-template-columns:1fr}}
 .ways{display:grid;gap:12px}
 .way{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
 .way b{display:block;font-weight:500}
@@ -203,8 +224,16 @@ p{margin:0}
 <div>
 <h2>Let's talk</h2>
 <p class="copy">Looking for a cloud, infrastructure or systems engineer? I'm open to new opportunities, including relocating to the Netherlands.</p>
+<form class="card cform" id="cform" novalidate>
+<div class="row"><label for="cf-name">Your name<input id="cf-name" name="name" autocomplete="name" required></label>
+<label for="cf-email">Your email<input id="cf-email" name="email" type="email" autocomplete="email" required></label></div>
+<label for="cf-msg">Message<textarea id="cf-msg" name="message" required></textarea></label>
+<input class="hp" type="text" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true">
+<div class="send"><button class="btn fill" type="submit" id="cf-btn">Send message</button><span class="msg" id="cf-out" aria-live="polite"></span></div>
+</form>
 </div>
 <div class="ways">
+<div class="card way"><div><b>CV</b><span>One-page PDF</span></div><a class="btn ghost" href="Mohammed-Nasal-NP-CV.pdf" target="_blank" rel="noopener">Download</a></div>
 <div class="card way"><div><b>Email</b><span id="mail">mohammednasal12@gmail.com</span></div><button class="btn ghost" id="copymail" type="button">Copy</button></div>
 <div class="card way"><div><b>LinkedIn</b><span>linkedin.com/in/nasal-np</span></div><a class="btn ghost" href="https://www.linkedin.com/in/nasal-np">Open</a></div>
 <div class="card way"><div><b>Location</b><span>Al Zahiyah, Abu Dhabi, UAE</span></div></div>
@@ -237,6 +266,18 @@ const projects=[
 ["ELV and access control","Access control, cabling and AV","Installed and commissioned door controllers, card readers and electric locks with their management software, plus Cat6/6A cabling, patch panels, racks and AV integration across client sites."]
 ];
 document.getElementById('projgrid').innerHTML=projects.map(([k,t,d])=>`<article class="card proj"><span class="kind">${esc(k)}</span><h3>${esc(t)}</h3><p>${esc(d)}</p></article>`).join('');
+const cf=document.getElementById('cform'),out=document.getElementById('cf-out'),btn=document.getElementById('cf-btn');
+cf.addEventListener('submit',async e=>{e.preventDefault();
+const d=Object.fromEntries(new FormData(cf));
+if(d._honey)return;
+if(!d.name.trim()||!/^\S+@\S+\.\S+$/.test(d.email)||!d.message.trim()){out.className='msg err';out.textContent='Please fill in your name, a valid email and a message.';return}
+btn.disabled=true;out.className='msg';out.textContent='Sending…';
+try{const r=await fetch('https://formsubmit.co/ajax/mohammednasal12@gmail.com',{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify({name:d.name,email:d.email,message:d.message,_subject:'New message from nasalnp.github.io',_template:'table',_replyto:d.email})});
+const j=await r.json().catch(()=>({}));
+if(!r.ok||String(j.success)==='false')throw 0;
+cf.reset();out.className='msg ok';out.textContent='Thanks, your message was sent. I will reply soon.'}
+catch(x){out.className='msg err';out.textContent='Could not send from here. Please email mohammednasal12@gmail.com directly.'}
+btn.disabled=false});
 document.getElementById('copymail').addEventListener('click',async()=>{const ok=document.getElementById('copyok');try{await navigator.clipboard.writeText(document.getElementById('mail').textContent);ok.textContent='Email copied.'}catch(e){ok.textContent='Copy blocked here. Select the address instead.'}});
 document.getElementById('yr').textContent=new Date().getFullYear();
 }
