@@ -5,7 +5,7 @@ markdown: kramdown
 kramdown:
   input: GFM
 permalink: /blog/:year/:title/
-exclude: [README.md, Gemfile, Gemfile.lock]
+exclude: [LICENSE, README.md, Gemfile, Gemfile.lock]
 defaults:
   - scope:
       path: ""
