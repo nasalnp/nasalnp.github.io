@@ -1,0 +1,21 @@
+---
+layout: blog
+---
+<main><div class="wrap">
+<article>
+<header class="post-head">
+<span class="kicker{% if page.type == 'small' %} small{% endif %}">{% if page.type == 'small' %}Small project{% else %}Main project{% endif %}</span>
+<h1>{{ page.title }}</h1>
+<div class="post-meta">{% if page.period %}<span><b>When</b> {{ page.period }}</span>{% endif %}{% if page.role %}<span><b>Role</b> {{ page.role }}</span>{% endif %}{% if page.location %}<span><b>Where</b> {{ page.location }}</span>{% endif %}</div>
+{% if page.summary %}<p class="lead">{{ page.summary }}</p>{% endif %}
+</header>
+{% if page.cover %}<figure class="cover"><img src="{{ page.cover | relative_url }}" alt="{{ page.cover_caption | default: page.title | escape }}"></figure>{% endif %}
+<div class="body">
+{{ content }}
+{% if page.images.size > 1 %}<h2>Photos</h2>
+<div class="gallery">{% for im in page.images offset:1 %}<figure><img src="{{ im.src | relative_url }}" alt="{{ im.caption | default: page.title | escape }}" loading="lazy">{% if im.caption %}<figcaption>{{ im.caption }}</figcaption>{% endif %}</figure>{% endfor %}</div>{% endif %}
+{% if page.tools.size > 0 %}<div class="tags">{% for t in page.tools %}<span>{{ t }}</span>{% endfor %}</div>{% endif %}
+</div>
+<a class="btn back" href="/blog/">← All project stories</a>
+</article>
+</div></main>

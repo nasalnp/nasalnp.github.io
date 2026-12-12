@@ -1,0 +1,22 @@
+---
+layout: blog
+title: Project stories
+summary: What I did on real IT, network, CCTV and cloud projects, with photos and the challenges along the way.
+---
+<main><div class="wrap">
+<h1 style="font-size:clamp(34px,5vw,56px)">Project stories</h1>
+<p class="lead">What I did on real IT, network, CCTV and cloud projects, with photos and the challenges along the way.</p>
+{% assign mains = site.posts | where_exp: "p", "p.type != 'small'" %}
+{% assign smalls = site.posts | where: "type", "small" %}
+<section class="group"><h2>Main projects</h2>
+{% if mains.size > 0 %}<div class="grid big">{% for p in mains %}
+<a class="card" href="{{ p.url | relative_url }}">{% if p.cover %}<div class="ph"><img src="{{ p.cover | relative_url }}" alt="{{ p.title | escape }}" loading="lazy"></div>{% endif %}
+<div class="tx"><span class="meta">{{ p.period | default: p.date | date: "%b %Y" }}{% if p.role %} · {{ p.role }}{% endif %}</span><h3>{{ p.title }}</h3><p>{{ p.summary }}</p></div></a>{% endfor %}</div>
+{% else %}<p class="empty">Stories are on their way.</p>{% endif %}
+</section>
+{% if smalls.size > 0 %}<section class="group"><h2>Small projects</h2>
+<div class="grid">{% for p in smalls %}
+<a class="card" href="{{ p.url | relative_url }}">{% if p.cover %}<div class="ph"><img src="{{ p.cover | relative_url }}" alt="{{ p.title | escape }}" loading="lazy"></div>{% endif %}
+<div class="tx"><span class="meta">{{ p.period | default: p.date | date: "%b %Y" }}</span><h3>{{ p.title }}</h3><p>{{ p.summary }}</p></div></a>{% endfor %}</div>
+</section>{% endif %}
+</div></main>

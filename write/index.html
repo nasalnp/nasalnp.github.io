@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Write a project story</title>
+<meta name="robots" content="noindex,nofollow">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/blog.css">
+<style>
+.wrap{max-width:860px}
+form{display:grid;gap:18px;margin-top:28px}
+fieldset{border:1px solid var(--line);border-radius:16px;padding:20px;margin:0;display:grid;gap:14px;background:rgba(17,26,37,.7)}
+legend{padding:0 8px;font:600 15px Inter,sans-serif;color:#fff}
+label{display:grid;gap:6px;font-size:14px;color:var(--soft)}
+label small{color:var(--mute);font-size:13px}
+input,textarea,select{font:16px Inter,sans-serif;color:#fff;background:#0b121b;border:1px solid var(--line);border-radius:10px;padding:11px 13px;min-height:44px;width:100%}
+textarea{min-height:150px;resize:vertical;line-height:1.55}
+input:focus-visible,textarea:focus-visible,select:focus-visible{outline:2px solid var(--blue);outline-offset:1px}
+.row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.row3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+@media(max-width:620px){.row,.row3{grid-template-columns:1fr}}
+.type{display:flex;flex-wrap:wrap;gap:10px}
+.type label{display:flex;align-items:center;gap:10px;padding:12px 16px;border:1px solid var(--line);border-radius:12px;cursor:pointer;color:#fff;min-height:44px}
+.type input{width:auto;min-height:0}
+.type label:has(input:checked){border-color:var(--green);background:rgba(94,230,168,.08)}
+.drop{display:grid;place-items:center;gap:6px;padding:26px;border:2px dashed #34506f;border-radius:14px;text-align:center;color:var(--soft);cursor:pointer}
+.drop:hover,.drop.over{border-color:var(--blue);background:rgba(77,163,255,.06)}
+.drop input{display:none}
+.pics{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:12px}
+.pic{border:1px solid var(--line);border-radius:12px;overflow:hidden;background:#0a121b;position:relative}
+.pic img{width:100%;aspect-ratio:4/3;object-fit:cover}
+.pic input{border:0;border-top:1px solid var(--line);border-radius:0;font-size:14px;min-height:40px}
+.pic .cov{position:absolute;left:8px;top:8px;padding:2px 8px;border-radius:999px;font-size:12px;font-weight:600;background:var(--green);color:#061019}
+.pic .acts{position:absolute;right:6px;top:6px;display:flex;gap:4px}
+.pic .acts button{width:34px;height:34px;border-radius:8px;border:0;background:rgba(7,11,16,.8);color:#fff;font-size:15px;cursor:pointer}
+.warn{display:none;padding:14px 16px;border-radius:12px;background:rgba(255,176,32,.1);border:1px solid rgba(255,176,32,.4);color:#ffd68a;font-size:14px}
+.warn.on{display:block}
+.warn ul{margin:6px 0 0;padding-left:20px}
+.status{font-size:15px;color:var(--soft);min-height:1.6em}
+.status.ok{color:var(--green)}.status.err{color:#ff8f9c}
+.bar{height:6px;border-radius:6px;background:#1a2735;overflow:hidden;display:none}
+.bar i{display:block;height:100%;width:0;background:var(--grad);transition:width .3s}
+.send{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+details{border:1px solid var(--line);border-radius:16px;padding:16px 20px;background:rgba(17,26,37,.7)}
+details summary{cursor:pointer;font-weight:600;color:#fff}
+details ol{color:var(--soft);padding-left:20px}
+.keyok{color:var(--green);font-size:14px}
+</style>
+</head>
+<body>
+<nav class="nav"><div class="wrap">
+<a class="logo" href="/"><i>NP</i>Mohammed Nasal NP</a>
+<ul><li><a href="/blog/">Blog</a></li><li><a href="/">Home</a></li></ul>
+</div></nav>
+<main><div class="wrap">
+<h1 style="font-size:clamp(30px,4.6vw,46px)">Write a project story</h1>
+<p class="lead">Type the story, add your photos and press Publish. It goes live on your blog in about a minute.</p>
+
+<details id="keybox">
+<summary>One-time setup: GitHub key <span class="keyok" id="keystate"></span></summary>
+<p class="lead" style="font-size:15px">Publishing saves the story to your GitHub repo, so this page needs a key. You make it once; it stays only in this browser.</p>
+<ol>
+<li>Open <a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener">GitHub → New fine-grained token</a> (signed in as nasalnp).</li>
+<li>Name: <b>blog</b>. Expiration: 1 year. Repository access: <b>Only select repositories → nasalnp.github.io</b>.</li>
+<li>Permissions → Repository permissions → <b>Contents: Read and write</b>. Click <b>Generate token</b> and copy it.</li>
+<li>Paste it below and press <b>Save key</b>.</li>
+</ol>
+<div class="send"><input id="tok" type="password" placeholder="github_pat_…" autocomplete="off" style="flex:1;min-width:220px"><button class="btn grad" type="button" id="savekey">Save key</button><button class="btn" type="button" id="forget">Forget key</button></div>
+<p class="status" id="keymsg"></p>
+</details>
+
+<form id="f" novalidate>
+<fieldset><legend>Project</legend>
+<div class="type"><label><input type="radio" name="type" value="main" checked>Main project</label><label><input type="radio" name="type" value="small">Small project</label></div>
+<label>Title<input name="title" required placeholder="School CCTV migration"></label>
+<div class="row3"><label>When<input name="period" placeholder="Sep 2025 to Mar 2026"></label><label>My role<input name="role" placeholder="Project lead"></label><label>Where<input name="location" placeholder="Abu Dhabi, UAE"></label></div>
+<label>Short summary <small>One or two sentences shown on the card.</small><textarea name="summary" style="min-height:80px" required placeholder="Moved live school campuses to a new CCTV system with no downtime."></textarea></label>
+</fieldset>
+
+<fieldset><legend>Photos</legend>
+<label class="drop" id="drop"><input type="file" id="files" accept="image/*" multiple><b>Add photos</b><span>Tap to choose, or drop them here. The first photo is the cover. Photos are resized automatically.</span></label>
+<div class="pics" id="pics"></div>
+</fieldset>
+
+<fieldset><legend>Story</legend>
+<label>What was the project and what did I do? <textarea name="story" required placeholder="The client needed… I planned… My team and I…"></textarea></label>
+<label>Challenges <small>One per line. Say what went wrong and how you solved it.</small><textarea name="challenges" placeholder="Cameras had to keep recording during school hours: we migrated one building at a time after hours.&#10;Old NVRs used a closed format: exported footage before switching."></textarea></label>
+<label>Result<textarea name="result" style="min-height:90px" placeholder="All campuses on the new system, MCC compliant, zero downtime."></textarea></label>
+<label>Tools and tech <small>Separate with commas.</small><input name="tools" placeholder="Milestone VMS, Hikvision, NVR, VLANs, Cat6"></label>
+</fieldset>
+
+<div class="warn" id="warn"></div>
+<div class="bar" id="bar"><i></i></div>
+<div class="send"><button class="btn grad" type="submit" id="pub">Publish story</button><button class="btn" type="button" id="clear">Clear form</button></div>
+<p class="status" id="out" aria-live="polite"></p>
+</form>
+</div></main>
+<script>
+{
+const OWNER='nasalnp',REPO='nasalnp.github.io',BRANCH='main',API='https://api.github.com/repos/'+OWNER+'/'+REPO;
+const $=id=>document.getElementById(id);
+const f=$('f'),pics=$('pics'),out=$('out'),bar=$('bar'),warn=$('warn');
+const store={get:k=>{try{return localStorage.getItem(k)}catch(e){return null}},set:(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}},del:k=>{try{localStorage.removeItem(k)}catch(e){}}};
+let photos=[];
+// key
+const keyState=()=>{const t=store.get('gh_token');$('keystate').textContent=t?'· saved ✓':'';$('keybox').open=!t};
+keyState();
+const gh=async(path,opt={})=>{const t=store.get('gh_token');const r=await fetch(path.startsWith('http')?path:API+path,{...opt,headers:{Authorization:'Bearer '+t,Accept:'application/vnd.github+json','X-GitHub-Api-Version':'2022-11-28',...(opt.body?{'Content-Type':'application/json'}:{})}});
+if(!r.ok){const j=await r.json().catch(()=>({}));const e=new Error(j.message||('GitHub error '+r.status));e.status=r.status;throw e}return r.json()};
+$('savekey').addEventListener('click',async()=>{const v=$('tok').value.trim();const m=$('keymsg');if(!v){m.className='status err';m.textContent='Paste the key first.';return}
+store.set('gh_token',v);m.className='status';m.textContent='Checking…';
+try{const j=await gh('');if(j.permissions&&j.permissions.push===false)throw new Error('This key cannot write to the repo. Give it Contents: Read and write.');m.className='status ok';m.textContent='Key works. You can publish.';$('tok').value='';keyState()}
+catch(e){store.del('gh_token');keyState();m.className='status err';m.textContent=(e.status===401?'GitHub did not accept this key.':e.message)}});
+$('forget').addEventListener('click',()=>{store.del('gh_token');keyState();$('keymsg').className='status';$('keymsg').textContent='Key removed from this browser.'});
+// draft
+const fields=['title','period','role','location','summary','story','challenges','result','tools'];
+try{const d=JSON.parse(store.get('story_draft')||'{}');fields.forEach(k=>{if(d[k])f.elements[k].value=d[k]});if(d.type)f.querySelector('input[value="'+d.type+'"]').checked=true}catch(e){}
+const save=()=>{const d={type:f.elements.type.value};fields.forEach(k=>d[k]=f.elements[k].value);store.set('story_draft',JSON.stringify(d));check()};
+f.addEventListener('input',save);
+// photos
+const render=()=>{pics.innerHTML='';photos.forEach((p,i)=>{const d=document.createElement('div');d.className='pic';
+d.innerHTML=(i===0?'<span class="cov">Cover</span>':'')+'<div class="acts">'+(i?'<button type="button" data-a="up" aria-label="Make earlier">←</button>':'')+'<button type="button" data-a="del" aria-label="Remove photo">✕</button></div><img alt=""><input placeholder="Caption (optional)">';
+d.querySelector('img').src=p.url;const c=d.querySelector('input');c.value=p.caption;c.addEventListener('input',()=>p.caption=c.value);
+d.addEventListener('click',e=>{const a=e.target.dataset&&e.target.dataset.a;if(a==='del'){URL.revokeObjectURL(p.url);photos.splice(i,1);render()}if(a==='up'){[photos[i-1],photos[i]]=[photos[i],photos[i-1]];render()}});pics.appendChild(d)})};
+const addFiles=fl=>{for(const file of fl){if(!file.type.startsWith('image/'))continue;photos.push({file,url:URL.createObjectURL(file),caption:''})}render()};
+$('files').addEventListener('change',e=>{addFiles(e.target.files);e.target.value=''});
+const drop=$('drop');['dragover','dragenter'].forEach(ev=>drop.addEventListener(ev,e=>{e.preventDefault();drop.classList.add('over')}));
+['dragleave','drop'].forEach(ev=>drop.addEventListener(ev,()=>drop.classList.remove('over')));drop.addEventListener('drop',e=>{e.preventDefault();addFiles(e.dataTransfer.files)});
+// content checks
+const check=()=>{const t=fields.map(k=>f.elements[k].value).join(' \n ')+' '+photos.map(p=>p.caption).join(' ');const w=[];
+if(/\b55\b[^.\n]{0,30}site|site[^.\n]{0,30}\b55\b/i.test(t))w.push('Website rule: don\'t mention "55 sites" (keep it in the CV only).');
+if(/\b10\b[^.\n]{0,20}campus|\bten\b[^.\n]{0,20}campus/i.test(t))w.push('Website rule: don\'t mention "10 campuses" (keep it in the CV only).');
+if(/\b3\s*\+?\s*years|three\s*\+?\s*years/i.test(t))w.push('Your experience is 2 years. Avoid "3+ years".');
+if(/\b(\d{1,3}\.){3}\d{1,3}\b/.test(t))w.push('Looks like an IP address. Remove it for security.');
+if(/password|passwd|pwd\s*[:=]/i.test(t))w.push('Don\'t publish passwords or login details.');
+warn.innerHTML=w.length?'<b>Please check before publishing:</b><ul>'+w.map(x=>'<li>'+x+'</li>').join('')+'</ul>':'';warn.classList.toggle('on',!!w.length);return w};
+check();
+// helpers
+const slugify=s=>s.toLowerCase().normalize('NFKD').replace(/[̀-ͯ]/g,'').replace(/[^a-z0-9]+/g,'-').replace(/^-+|-+$/g,'').slice(0,60)||'story';
+const pad=n=>String(n).padStart(2,'0');
+const today=()=>{const d=new Date();return d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate())};
+const y=v=>JSON.stringify(String(v||'').trim());
+const toJpeg=async file=>{const bmp=await createImageBitmap(file,{imageOrientation:'from-image'}).catch(()=>createImageBitmap(file));const s=Math.min(1,1600/Math.max(bmp.width,bmp.height));
+const c=document.createElement('canvas');c.width=Math.round(bmp.width*s);c.height=Math.round(bmp.height*s);c.getContext('2d').drawImage(bmp,0,0,c.width,c.height);
+const blob=await new Promise(r=>c.toBlob(r,'image/jpeg',.82));const buf=new Uint8Array(await blob.arrayBuffer());let bin='';for(let i=0;i<buf.length;i+=32768)bin+=String.fromCharCode.apply(null,buf.subarray(i,i+32768));return btoa(bin)};
+const b64utf8=s=>{const b=new TextEncoder().encode(s);let bin='';for(let i=0;i<b.length;i+=32768)bin+=String.fromCharCode.apply(null,b.subarray(i,i+32768));return btoa(bin)};
+const prog=(p,msg)=>{bar.style.display='block';bar.firstElementChild.style.width=Math.round(p*100)+'%';out.className='status';out.textContent=msg};
+// publish
+f.addEventListener('submit',async e=>{e.preventDefault();
+const v=k=>f.elements[k].value.trim();
+if(!store.get('gh_token')){$('keybox').open=true;out.className='status err';out.textContent='Do the one-time setup first (GitHub key, above).';return}
+if(!v('title')||!v('summary')||!v('story')){out.className='status err';out.textContent='Please fill in the title, summary and story.';return}
+if(!photos.length&&!confirm('No photos added. Publish without photos?'))return;
+const w=check();if(w.length&&!confirm('Some things need checking (see the yellow box). Publish anyway?'))return;
+const btn=$('pub');btn.disabled=true;
+try{
+const date=today(),slug=slugify(v('title')),files=[];
+for(let i=0;i<photos.length;i++){prog(.1+.5*i/photos.length,'Preparing photo '+(i+1)+' of '+photos.length+'…');files.push({path:'blog/img/'+date+'-'+slug+'-'+(i+1)+'.jpg',b64:await toJpeg(photos[i].file),caption:photos[i].caption.trim()})}
+const tools=v('tools').split(',').map(s=>s.trim()).filter(Boolean);
+const ch=v('challenges').split('\n').map(s=>s.replace(/^[-•*\s]+/,'').trim()).filter(Boolean);
+let md='---\nlayout: post\ntitle: '+y(v('title'))+'\ntype: '+f.elements.type.value+'\nperiod: '+y(v('period'))+'\nrole: '+y(v('role'))+'\nlocation: '+y(v('location'))+'\nsummary: '+y(v('summary'))+'\n';
+if(files.length){md+='cover: '+y('/'+files[0].path)+'\ncover_caption: '+y(files[0].caption)+'\nimages:\n'+files.map(x=>'  - src: '+y('/'+x.path)+'\n    caption: '+y(x.caption)).join('\n')+'\n'}
+md+='tools: '+JSON.stringify(tools)+'\n---\n\n## The project\n\n'+v('story').replace(/\r/g,'')+'\n';
+if(ch.length)md+='\n## Challenges\n\n'+ch.map(x=>'- '+x).join('\n')+'\n';
+if(v('result'))md+='\n## Result\n\n'+v('result').replace(/\r/g,'')+'\n';
+const mdPath='_posts/'+date+'-'+slug+'.md';
+prog(.62,'Connecting to GitHub…');
+const ref=await gh('/git/ref/heads/'+BRANCH);const base=await gh('/git/commits/'+ref.object.sha);
+const tree=[];
+for(let i=0;i<files.length;i++){prog(.65+.25*i/Math.max(1,files.length),'Uploading photo '+(i+1)+' of '+files.length+'…');const b=await gh('/git/blobs',{method:'POST',body:JSON.stringify({content:files[i].b64,encoding:'base64'})});tree.push({path:files[i].path,mode:'100644',type:'blob',sha:b.sha})}
+const mb=await gh('/git/blobs',{method:'POST',body:JSON.stringify({content:b64utf8(md),encoding:'base64'})});tree.push({path:mdPath,mode:'100644',type:'blob',sha:mb.sha});
+prog(.92,'Saving the story…');
+const t=await gh('/git/trees',{method:'POST',body:JSON.stringify({base_tree:base.tree.sha,tree})});
+const c=await gh('/git/commits',{method:'POST',body:JSON.stringify({message:'Add project story: '+v('title'),tree:t.sha,parents:[ref.object.sha]})});
+await gh('/git/refs/heads/'+BRANCH,{method:'PATCH',body:JSON.stringify({sha:c.sha})});
+prog(1,'');const url='/blog/'+date.slice(0,4)+'/'+slug+'/';
+out.className='status ok';out.innerHTML='Published! It will be live in about a minute: <a href="'+url+'">'+location.origin+url+'</a>';
+store.del('story_draft');photos.forEach(p=>URL.revokeObjectURL(p.url));photos=[];render();f.reset();check()}
+catch(err){out.className='status err';out.textContent=(err.status===401?'Your GitHub key has expired or was removed. Open the setup above and save a new key.':err.status===409||err.status===422?'GitHub was busy. Press Publish again.':'Could not publish: '+err.message);bar.style.display='none'}
+btn.disabled=false});
+$('clear').addEventListener('click',()=>{if(!confirm('Clear the whole form?'))return;f.reset();photos=[];render();store.del('story_draft');check();out.textContent=''});
+}
+</script>
+</body>
+</html>
