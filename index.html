@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Mohammed Nasal NP</title>
-<meta name="claude:search" content="A personal website and online CV for a cloud and infrastructure engineer and system administrator, with about, work, experience, skills, projects and contact sections. It has a dark graphite and blue design with an animated isometric 3D data centre with rows of server racks, cable trays and cooling units, a 3D background of floating network equipment such as switches, servers, storage, CCTV cameras, AV screens and access points that moves as you scroll, and cards that tilt in 3D. Also known as a portfolio, résumé site or personal homepage.">
+<meta name="claude:search" content="A personal website and online CV for a cloud and infrastructure engineer and system administrator, with about, work, experience, skills, projects and contact sections. It has a dark graphite and blue design with a realistic 3D view down a data centre cold aisle with rows of server racks, cable trays and ceiling lights, a 3D background of floating network equipment such as switches, servers, storage, CCTV cameras, AV screens and access points that moves as you scroll, and cards that tilt in 3D. Also known as a portfolio, résumé site or personal homepage.">
 <meta name="description" content="Mohammed Nasal NP, Cloud and Infrastructure Engineer and System Administrator in the UAE. AWS, Windows Server, Linux, networking, CCTV and access control.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Cdefs%3E%3ClinearGradient%20id%3D%22g%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%221%22%20y2%3D%221%22%3E%3Cstop%20offset%3D%220%22%20stop-color%3D%22%234da3ff%22/%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%231f5fae%22/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20rx%3D%2216%22%20fill%3D%22url%28%23g%29%22/%3E%3Ctext%20x%3D%2232%22%20y%3D%2242%22%20font-family%3D%22Arial%2CHelvetica%2Csans-serif%22%20font-size%3D%2228%22%20font-weight%3D%22700%22%20fill%3D%22%23fff%22%20text-anchor%3D%22middle%22%3ENP%3C/text%3E%3C/svg%3E">
 <meta property="og:type" content="website">
@@ -19,7 +19,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@300;500;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
 /* VOICE everyday-personal: calm, confident, technical
-   IDEA a live 3D data centre: the person as the one keeping everything green
+   IDEA a live modern IT stack: the person as the one keeping everything green
    PICTURE an illustrated rack of servers wired up to a cloud, LEDs alive
    COLOUR plum-black ground, white ink, rose accent, dusk support
    TYPE Inter Tight 300 large + Inter
@@ -80,7 +80,7 @@ p{margin:0}
 .tech{display:flex;flex-wrap:wrap;gap:8px;margin-top:28px}
 .tech span{font-size:13px;color:var(--soft);border:1px solid var(--line);border-radius:8px;padding:5px 10px;background:var(--panel);white-space:nowrap}
 .globe{position:relative;aspect-ratio:1/1;width:100%;max-width:560px;justify-self:center}
-.globe canvas{position:absolute;inset:0;width:100%;height:100%}
+.globe canvas{position:absolute;inset:0;width:100%;height:100%;border-radius:20px;border:1px solid #24344a;box-shadow:0 30px 80px -30px rgba(0,0,0,.9),0 0 60px -20px rgba(77,163,255,.35)}
 .globe:not(.live)::before{content:"";position:absolute;inset:18% 8%;border-radius:18px;background:linear-gradient(160deg,#1a2a3d,#0d1824);border:1px solid var(--line);transform:perspective(800px) rotateX(55deg) rotateZ(-35deg);box-shadow:0 0 80px rgba(77,163,255,.25)}
 @media(max-width:860px){.hero .wrap{grid-template-columns:1fr}.globe{max-width:400px}}
 </style>
@@ -297,65 +297,84 @@ const box=document.getElementById('globe');const cv=document.getElementById('cvg
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 if(window.THREE&&box){try{
 const T=THREE;
-const R=new T.WebGLRenderer({canvas:cv,antialias:true,alpha:true});R.setPixelRatio(Math.min(devicePixelRatio||1,2));
-const S=new T.Scene();
-const D=5.1;const C=new T.OrthographicCamera(-D,D,D,-D,.1,100);
-S.add(new T.HemisphereLight(0xbfd9ff,0x0b1016,.85));
-const dl=new T.DirectionalLight(0xffffff,.8);dl.position.set(6,12,8);S.add(dl);
-const al=new T.PointLight(0x4da3ff,1.2,9);al.position.set(0,1.6,0);S.add(al);
-const std=(c,m=.5,r=.45)=>new T.MeshStandardMaterial({color:c,metalness:m,roughness:r});
-const add=(g,m,x,y,z)=>{const o=new T.Mesh(g,m);o.position.set(x,y,z);S.add(o);return o};
-// floor
-add(new T.BoxGeometry(9.4,.16,7.4),std(0x0f1a26,.3,.8),0,-.08,0);
-const fg=new T.GridHelper(9.4,16,0x24466e,0x1a2d45);fg.scale.z=7.4/9.4;fg.position.y=.005;S.add(fg);
-const edge=new T.LineSegments(new T.EdgesGeometry(new T.BoxGeometry(9.4,.16,7.4)),new T.LineBasicMaterial({color:0x3b7fc4}));edge.position.y=-.08;S.add(edge);
-const aisle=add(new T.PlaneGeometry(6.6,1.3),new T.MeshBasicMaterial({color:0x4da3ff,transparent:true,opacity:.16,blending:T.AdditiveBlending,depthWrite:false}),-.3,.012,0);aisle.rotation.x=-Math.PI/2;
-// racks
-const rackM=std(0x18222e,.75,.3),doorM=std(0x1f2c3b,.6,.35);
-const W=.98,H=2.3,Dp=1.05,U=11,xs=[],rows=[-1.25,1.25];
-for(let i=0;i<6;i++)xs.push(-2.9+i*1.04);
-const slabG=new T.BoxGeometry(W*.86,.15,.02),ledG=new T.BoxGeometry(.06,.035,.02);
-const slabs=new T.InstancedMesh(slabG,std(0x2c3e54,.5,.4),xs.length*rows.length*U);
-const leds=new T.InstancedMesh(ledG,new T.MeshBasicMaterial({color:0xffffff}),xs.length*rows.length*U*2);
-const dm=new T.Object3D();let si=0,li=0;const ledInfo=[];
-rows.forEach(z=>xs.forEach(x=>{
-add(new T.BoxGeometry(W,H,Dp),rackM,x,H/2,z);
-add(new T.BoxGeometry(W,.06,Dp),doorM,x,H+.03,z);
-const fz=z+Dp/2+.012;
-for(let u=0;u<U;u++){const y=.22+u*.19;
-dm.position.set(x,y,fz);dm.updateMatrix();slabs.setMatrixAt(si++,dm.matrix);
-for(let k=0;k<2;k++){dm.position.set(x+.24+k*.1,y,fz+.012);dm.updateMatrix();leds.setMatrixAt(li,dm.matrix);
-const base=new T.Color(k?0x4da3ff:0x5ee6a8);leds.setColorAt(li,base);ledInfo.push({base,ph:Math.random()*6.3,sp:1+Math.random()*3});li++}}
-}));
-S.add(slabs);S.add(leds);
-// cooling units
-const cracM=std(0xc9d4e0,.3,.5),grill=std(0x8796a8,.4,.5);
-rows.forEach(z=>{add(new T.BoxGeometry(1,2.1,Dp),cracM,3.75,1.05,z);
-for(let g=0;g<7;g++)add(new T.BoxGeometry(.8,.04,.02),grill,3.75,.45+g*.2,z+Dp/2+.012);
-add(new T.BoxGeometry(.3,.16,.02),new T.MeshBasicMaterial({color:0x5ee6a8}),3.75,1.85,z+Dp/2+.014);});
-// cable trays
-const trayM=std(0x34485f,.7,.35);const ty=H+.45;
-rows.forEach(z=>{add(new T.BoxGeometry(6.6,.07,.42),trayM,-.3,ty,z);
-xs.forEach(x=>add(new T.CylinderGeometry(.025,.025,.42,8),std(0x4da3ff,.2,.5),x-.3,H+.24,z-.1));});
-add(new T.BoxGeometry(.42,.07,2.92),trayM,-3.6,ty,0);
-// data pulses
-const pM=new T.MeshBasicMaterial({color:0xbfe2ff});const pulses=[];
-for(let k=0;k<6;k++){const m=add(new T.SphereGeometry(.07,12,12),pM,0,ty+.08,rows[k%2]);pulses.push({m,o:k/6,sp:.12+.05*(k%3)})}
-// person-free status panel
-add(new T.BoxGeometry(.06,.9,.6),std(0x0d141c,.4,.4),-4.3,.8,1.9);
-add(new T.PlaneGeometry(.5,.35),new T.MeshBasicMaterial({color:0x4da3ff,transparent:true,opacity:.6}),-4.26,1,1.9).rotation.y=Math.PI/2;
+const R=new T.WebGLRenderer({canvas:cv,antialias:true});R.setPixelRatio(Math.min(devicePixelRatio||1,2));
+R.outputEncoding=T.sRGBEncoding;R.toneMapping=T.ACESFilmicToneMapping;R.toneMappingExposure=.92;R.setClearColor(0x06080b,1);
+const S=new T.Scene();S.fog=new T.Fog(0x06080b,7,19);
+const C=new T.PerspectiveCamera(48,1,.05,60);
+// environment for reflections
+const envS=new T.Scene();envS.add(new T.Mesh(new T.BoxGeometry(20,8,30),new T.MeshBasicMaterial({color:0x1a2230,side:T.BackSide})));
+for(let k=0;k<6;k++){const l=new T.Mesh(new T.PlaneGeometry(.5,3),new T.MeshBasicMaterial({color:0xffffff}));l.position.set(0,3.9,6-k*5);l.rotation.x=Math.PI/2;envS.add(l)}
+const pm=new T.PMREMGenerator(R);S.environment=pm.fromScene(envS,.04).texture;
+S.add(new T.HemisphereLight(0xdfe9ff,0x10151c,.35));
+const lights=[];for(let k=0;k<4;k++){const L=new T.PointLight(0xe6f0ff,1.1,7,2);L.position.set(0,2.9,1-k*3.6);S.add(L);lights.push(L)}
+const blue=new T.PointLight(0x4da3ff,.45,5,2);blue.position.set(0,.6,-4);S.add(blue);
+const rnd=(()=>{let x=7;return()=>(x=x*16807%2147483647)/2147483647})();
+const tex=(w,h,draw,srgb=true)=>{const c=document.createElement('canvas');c.width=w;c.height=h;draw(c.getContext('2d'),w,h);const t=new T.CanvasTexture(c);if(srgb)t.encoding=T.sRGBEncoding;t.anisotropy=8;return t};
+// rack front + emissive
+const rackFront=()=>{const W=256,H=900,units=[];let y=40;while(y<H-40){const r=rnd();const u=r<.35?1:r<.7?2:r<.85?4:1;const h=u*36;if(y+h>H-40)break;units.push({y,h,k:r<.35?'sw':r<.7?'srv':r<.85?'st':'blank'});y+=h+2}
+const leds=[];
+const map=tex(W,H,(g)=>{g.fillStyle='#101317';g.fillRect(0,0,W,H);g.fillStyle='#1b1f25';g.fillRect(14,0,10,H);g.fillRect(W-24,0,10,H);
+for(const u of units){const x=26,w=W-52;
+if(u.k==='blank'){g.fillStyle='#16191e';g.fillRect(x,u.y,w,u.h);continue}
+g.fillStyle=u.k==='sw'?'#22272e':'#2a3038';g.fillRect(x,u.y,w,u.h);g.fillStyle='rgba(255,255,255,.05)';g.fillRect(x,u.y,w,2);
+if(u.k==='sw'){for(let p=0;p<24;p++){const px=x+10+(p%12)*15,py=u.y+6+Math.floor(p/12)*14;g.fillStyle='#0b0d10';g.fillRect(px,py,11,9);if(rnd()<.8)leds.push([px+1,py-2,3,2,rnd()<.85?'#38f08a':'#ffb020'])}
+g.fillStyle='#0b0d10';for(let p=0;p<4;p++)g.fillRect(x+w-50+(p%2)*20,u.y+6+Math.floor(p/2)*14,14,10)}
+if(u.k==='srv'){const n=u.h>40?8:4;for(let d=0;d<n;d++){const dx=x+8+(d%8)*19,dy=u.y+6+Math.floor(d/8)*30;g.fillStyle='#4a525d';g.fillRect(dx,dy,16,u.h-14);g.fillStyle='#2a2f36';g.fillRect(dx+2,dy+3,12,2);leds.push([dx+3,dy+u.h-20,3,3,rnd()<.7?'#4da3ff':'#38f08a'])}
+g.fillStyle='#1a1d22';for(let v=0;v<6;v++)g.fillRect(x+165+v*6,u.y+6,3,u.h-12);leds.push([x+w-14,u.y+8,6,4,'#38f08a'])}
+if(u.k==='st'){for(let d=0;d<12;d++){const dx=x+8+(d%4)*48,dy=u.y+8+Math.floor(d/4)*44;g.fillStyle='#565f6b';g.fillRect(dx,dy,44,38);g.fillStyle='#3b424b';g.fillRect(dx+4,dy+28,36,4);leds.push([dx+36,dy+4,4,4,rnd()<.8?'#38f08a':'#4da3ff'])}}}
+for(const l of leds){g.fillStyle=l[4];g.fillRect(l[0],l[1],l[2],l[3])}
+g.fillStyle='rgba(6,8,10,.42)';g.fillRect(0,0,W,H);
+g.fillStyle='rgba(160,170,185,.10)';for(let yy=4;yy<H;yy+=7)for(let xx=4+(yy%14?3:0);xx<W;xx+=7)g.fillRect(xx,yy,2,2);
+g.fillStyle='#2b3138';g.fillRect(0,0,W,10);g.fillRect(0,H-12,W,12);g.fillRect(0,0,8,H);g.fillRect(W-8,0,8,H);
+g.fillStyle='#8c96a3';g.fillRect(W-20,H*.42,6,110);});
+const em=tex(W,H,(g)=>{g.fillStyle='#000';g.fillRect(0,0,W,H);for(const l of leds){g.fillStyle=l[4];g.fillRect(l[0],l[1],l[2],l[3])}});
+return{map,em}};
+const fronts=[rackFront(),rackFront(),rackFront(),rackFront()];
+const sideMap=tex(64,256,(g,w,h)=>{g.fillStyle='#14181d';g.fillRect(0,0,w,h);g.fillStyle='rgba(255,255,255,.04)';for(let y=0;y<h;y+=32)g.fillRect(0,y,w,1)});
+const sideM=new T.MeshStandardMaterial({map:sideMap,color:0x6b7480,metalness:.55,roughness:.5});
+const topM=new T.MeshStandardMaterial({color:0x1a1f25,metalness:.6,roughness:.45});
+const frontMs=fronts.map(f=>new T.MeshStandardMaterial({map:f.map,emissiveMap:f.em,emissive:0xffffff,emissiveIntensity:1.6,metalness:.2,roughness:.62}));
+const RW=.6,RH=2.1,RD=1.1,N=16,AX=.95;
+const rackG=new T.BoxGeometry(RW*.98,RH,RD);
+const racks=[];
+for(const side of [-1,1])for(let k=0;k<N;k++){const fm=frontMs[(k*3+(side>0?1:0))%4];
+const mats=side<0?[fm,sideM,topM,topM,sideM,sideM]:[sideM,fm,topM,topM,sideM,sideM];
+const m=new T.Mesh(rackG,mats);m.position.set(side*(AX+RD/2),RH/2,1.2-k*RW);S.add(m);racks.push({m,fm,ph:rnd()*6})}
+// floor tiles
+const tileT=tex(256,256,(g,w,h)=>{g.fillStyle='#5a616a';g.fillRect(0,0,w,h);g.fillStyle='#3a3f46';g.fillRect(0,0,w,4);g.fillRect(0,0,4,h);g.fillStyle='rgba(255,255,255,.035)';for(let k=0;k<400;k++)g.fillRect(rnd()*w,rnd()*h,2,2)});
+tileT.wrapS=tileT.wrapT=T.RepeatWrapping;tileT.repeat.set(10,40);
+const floor=new T.Mesh(new T.PlaneGeometry(6,24),new T.MeshStandardMaterial({map:tileT,metalness:.15,roughness:.32}));floor.rotation.x=-Math.PI/2;floor.position.set(0,0,-6);S.add(floor);
+const perfT=tex(256,256,(g,w,h)=>{g.fillStyle='#4b525a';g.fillRect(0,0,w,h);g.fillStyle='#2b3036';for(let y=14;y<h;y+=12)for(let x=14;x<w;x+=12){g.beginPath();g.arc(x,y,3.2,0,7);g.fill()}g.fillStyle='#33383f';g.fillRect(0,0,w,4);g.fillRect(0,0,4,h)});
+perfT.wrapS=perfT.wrapT=T.RepeatWrapping;perfT.repeat.set(3,40);
+const perf=new T.Mesh(new T.PlaneGeometry(1.8,24),new T.MeshStandardMaterial({map:perfT,metalness:.25,roughness:.38}));perf.rotation.x=-Math.PI/2;perf.position.set(0,.002,-6);S.add(perf);
+// ceiling, lights, trays
+const ceil=new T.Mesh(new T.PlaneGeometry(8,24),new T.MeshStandardMaterial({color:0x0c0f13,roughness:.9}));ceil.rotation.x=Math.PI/2;ceil.position.set(0,3.4,-6);S.add(ceil);
+const lampM=new T.MeshBasicMaterial({color:0xf2f7ff});for(let k=0;k<7;k++){const l=new T.Mesh(new T.BoxGeometry(.18,.04,1.5),lampM);l.position.set(0,3.36,1-k*2.2);S.add(l)}
+const yel=new T.MeshStandardMaterial({color:0xf2bd1d,metalness:.1,roughness:.5});
+const blk=new T.MeshStandardMaterial({color:0x15181c,metalness:.6,roughness:.5});
+const cabM=new T.MeshStandardMaterial({color:0x2a5fa0,metalness:.1,roughness:.6});
+for(const side of [-1,1]){const x=side*(AX+.55);
+const tb=new T.Mesh(new T.BoxGeometry(.3,.03,24),yel);tb.position.set(x,2.62,-6);S.add(tb);
+for(const d of[-1,1]){const w=new T.Mesh(new T.BoxGeometry(.02,.1,24),yel);w.position.set(x+d*.15,2.66,-6);S.add(w)}
+const lad=new T.Mesh(new T.BoxGeometry(.45,.04,24),blk);lad.position.set(side*(AX+.75),3.0,-6);S.add(lad);
+const bundle=new T.Mesh(new T.BoxGeometry(.36,.08,24),cabM);bundle.position.set(side*(AX+.75),3.06,-6);S.add(bundle);
+for(let k=0;k<N;k+=2){const dr=new T.Mesh(new T.CylinderGeometry(.03,.03,.5,8),k%4?cabM:yel);dr.position.set(side*(AX+.3),2.35,1.2-k*RW);S.add(dr)}}
+// containment end door glow
+const endW=new T.Mesh(new T.PlaneGeometry(1.9,3.4),new T.MeshStandardMaterial({color:0x1b232d,metalness:.4,roughness:.6}));endW.position.y=1.7;endW.position.set(0,1.7,1.2-N*RW-.3);S.add(endW);
+const endD=new T.Mesh(new T.PlaneGeometry(1.1,2.1),new T.MeshStandardMaterial({color:0x2a3542,metalness:.6,roughness:.4}));endD.position.set(0,1.05,1.2-N*RW-.29);S.add(endD);
+const endG=new T.Mesh(new T.PlaneGeometry(.5,.7),new T.MeshBasicMaterial({color:0x3d7cc9}));endG.position.set(0,1.45,1.2-N*RW-.28);S.add(endG);
+const exitS=new T.Mesh(new T.PlaneGeometry(.36,.14),new T.MeshBasicMaterial({color:0x2fd47a}));exitS.position.set(0,2.35,1.2-N*RW-.28);S.add(exitS);
 let mx=0,my=0;
 box.addEventListener('pointermove',e=>{const r=box.getBoundingClientRect();mx=(e.clientX-r.left)/r.width-.5;my=(e.clientY-r.top)/r.height-.5});
 box.addEventListener('pointerleave',()=>{mx=0;my=0});
-const col=new T.Color();
-const frame=t=>{t=t/1000;
-const az=Math.PI/4+(reduce?0:Math.sin(t*.13)*.28)+mx*.5;const el=9.2-my*3;
-C.position.set(Math.sin(az)*13,el,Math.cos(az)*13);C.lookAt(0,.9,0);
-if(!reduce){ledInfo.forEach((l,n)=>{col.copy(l.base).multiplyScalar(Math.sin(t*l.sp+l.ph)>-.5?1:.2);leds.setColorAt(n,col)});leds.instanceColor.needsUpdate=true}
-for(const q of pulses){const f=reduce?q.o:(t*q.sp+q.o)%1;q.m.position.x=-3.6+f*6.6}
-aisle.material.opacity=reduce?.16:.12+.06*Math.sin(t*1.5);
+const frame=t=>{t=t/1000;const st=reduce?0:t;
+const z=2.6-(reduce?0:(Math.sin(st*.12)*.5+.5)*1.6);
+C.position.set(.15+mx*.35,1.55-my*.25,z);C.lookAt(-.1+mx*.6,1.15-my*.2,z-8);
+for(const q of racks){q.fm.emissiveIntensity=1.6}
+racks.forEach((q,n)=>{if(n%5===0)q.fm.emissiveIntensity=1.2+.6*(Math.sin(st*3+q.ph)>0?1:0)});
+blue.intensity=.7+.15*Math.sin(st*1.3);
 R.render(S,C)};
-const size=()=>{const w=box.clientWidth,h=box.clientHeight;if(!w||!h)return;R.setSize(w,h,false);const a=w/h;C.left=-D*a;C.right=D*a;C.top=D;C.bottom=-D;C.updateProjectionMatrix();frame(performance.now())};
+const size=()=>{const w=box.clientWidth,h=box.clientHeight;if(!w||!h)return;R.setSize(w,h,false);C.aspect=w/h;C.fov=w/h<.9?56:48;C.updateProjectionMatrix();frame(performance.now())};
 const rog=new ResizeObserver(size);rog.observe(box);
 let vis=true;const iog=new IntersectionObserver(es=>{vis=es[0].isIntersecting});iog.observe(box);
 const loop=t=>{if(vis&&!document.hidden)frame(t);requestAnimationFrame(loop)};
