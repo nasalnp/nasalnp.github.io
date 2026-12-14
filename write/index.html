@@ -139,7 +139,7 @@ if(/password|passwd|pwd\s*[:=]/i.test(t))w.push('Don\'t publish passwords or log
 warn.innerHTML=w.length?'<b>Please check before publishing:</b><ul>'+w.map(x=>'<li>'+x+'</li>').join('')+'</ul>':'';warn.classList.toggle('on',!!w.length);return w};
 check();
 // helpers
-const slugify=s=>s.toLowerCase().normalize('NFKD').replace(/[̀-ͯ]/g,'').replace(/[^a-z0-9]+/g,'-').replace(/^-+|-+$/g,'').slice(0,60)||'story';
+const slugify=s=>{let x=s.toLowerCase().normalize('NFKD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9]+/g,'-').replace(/^-+|-+$/g,'');if(x.length>70){x=x.slice(0,71);x=x.slice(0,x.lastIndexOf('-')>20?x.lastIndexOf('-'):70)}return x.replace(/-+$/,'')||'story'};
 const pad=n=>String(n).padStart(2,'0');
 const today=()=>{const d=new Date();return d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate())};
 const y=v=>JSON.stringify(String(v||'').trim());
